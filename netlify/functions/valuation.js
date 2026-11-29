@@ -233,7 +233,7 @@ function qualityMultiplier(body) {
 
 function localMarketCalibration(feature) {
   // Coefficiente prudente per avvicinare la base OMI al mercato richiesto/effettivo urbano.
-  // È intenzionalmente limitato per non trasformare il motore in una stima aggressiva.
+  // È intenzionalmente limitato per non trasformare il motore in una valutazione aggressiva.
   const code = String(feature.code || '');
   if (code.startsWith('B')) return 1.08;  // centro/semi-centro: OMI già alto
   if (code.startsWith('C')) return 1.18;
@@ -277,7 +277,7 @@ exports.handler = async function(event) {
     return json(200, {
       ok: false,
       code: 'SURFACE_REQUIRED',
-      message: 'Inserisci una superficie valida per calcolare la stima.'
+      message: 'Inserisci una superficie valida per calcolare la fascia di valore.'
     });
   }
 
@@ -344,7 +344,7 @@ exports.handler = async function(event) {
         ok: false,
         code: 'ADDRESS_NOT_PRECISE',
         quality,
-        message: 'L’indirizzo non è stato riconosciuto con precisione sufficiente. Controlla via e civico per ottenere un valore stimato affidabile.'
+        message: 'L’indirizzo non è stato riconosciuto con precisione sufficiente. Controlla via e civico per ottenere un valore indicativo affidabile.'
       });
     }
   }
@@ -356,7 +356,7 @@ exports.handler = async function(event) {
     return json(200, {
       ok: false,
       code: 'OMI_DATA_UNAVAILABLE',
-      message: 'Indirizzo riconosciuto, ma i dati territoriali locali non sono disponibili. Meglio non mostrare una stima incompleta.',
+      message: 'Indirizzo riconosciuto, ma i dati territoriali locali non sono disponibili. Meglio non mostrare una valutazione incompleta.',
       detail: e.message
     });
   }
@@ -377,7 +377,7 @@ exports.handler = async function(event) {
       ok: false,
       code: 'OMI_QUOTE_NOT_FOUND',
       zone: { code: zone.code, name: zone.name },
-      message: 'Zona riconosciuta, ma non sono disponibili valori di riferimento sufficienti per mostrare una stima attendibile.'
+      message: 'Zona riconosciuta, ma non sono disponibili valori di riferimento sufficienti per mostrare una valutazione attendibile.'
     });
   }
 
@@ -421,6 +421,6 @@ exports.handler = async function(event) {
     },
     result: { vMin, vMax, vMid, pMq, mq },
     disclaimer: 'I valori indicati sono elaborazioni orientative basate sulle quotazioni OMI del semestre 2026/1 e sulle caratteristiche inserite. Non sono una perizia.',
-    message: 'Valore stimato calcolato su indirizzo riconosciuto, zona territoriale e caratteristiche inserite.'
+    message: 'Valore indicativo calcolato su indirizzo riconosciuto, zona territoriale e caratteristiche inserite.'
   });
 };

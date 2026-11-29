@@ -11,7 +11,7 @@ const province = {
   cremona: { label: 'Cremona', factor: 0.86, note: 'costi tendenzialmente più contenuti' },
   mantova: { label: 'Mantova', factor: 0.86, note: 'costi tendenzialmente più contenuti' },
   sondrio: { label: 'Sondrio / Valtellina', factor: 0.94, note: 'possibili maggiorazioni per logistica e immobili montani' },
-  altro: { label: 'Lombardia', factor: 1.00, note: 'stima media regionale da verificare con sopralluogo' }
+  altro: { label: 'Lombardia', factor: 1.00, note: 'valore medio regionale da verificare con sopralluogo' }
 };
 
 const baseItems = {
@@ -34,7 +34,7 @@ const baseItems = {
     label: 'Pavimenti e rivestimenti', type: 'sqm', basic: [85, 135], medio: [130, 210], alto: [210, 360], weeks: [2, 5], note: 'rimozione o posa, materiali e complessità incidono molto sul prezzo'
   },
   serramenti: {
-    label: 'Serramenti', type: 'fixed', basic: [6500, 10500], medio: [9000, 15500], alto: [14500, 28000], weeks: [2, 6], note: 'stima indicativa per appartamento medio; numero e dimensione dei serramenti sono decisivi'
+    label: 'Serramenti', type: 'fixed', basic: [6500, 10500], medio: [9000, 15500], alto: [14500, 28000], weeks: [2, 6], note: 'costo indicativo per appartamento medio; numero e dimensione dei serramenti sono decisivi'
   },
   tinteggiatura: {
     label: 'Tinteggiatura e finiture leggere', type: 'sqm', basic: [24, 38], medio: [34, 55], alto: [55, 90], weeks: [1, 3], note: 'preparazione fondi, rasature e pitture speciali possono aumentare la fascia'
@@ -130,7 +130,7 @@ exports.handler = async function(event) {
     const detrazioneBase = Math.min(costoMax, 96000) * 0.50;
     const hasEnergy = items.includes('serramenti') || items.includes('impianti') || items.includes('appartamento_completo');
     const detrazioni = [
-      { nome: 'Bonus ristrutturazione', percentuale: '50%', desc: 'stima su massimale ordinario, da verificare con tecnico/fiscalista' }
+      { nome: 'Bonus ristrutturazione', percentuale: '50%', desc: 'calcolo su massimale ordinario, da verificare con tecnico/fiscalista' }
     ];
     if (hasEnergy) detrazioni.push({ nome: 'Possibile Ecobonus', percentuale: '50–65%', desc: 'solo se gli interventi rispettano requisiti tecnici e asseverazioni previste' });
 
@@ -157,7 +157,7 @@ exports.handler = async function(event) {
         costo_netto_indicativo: round100(costoMax - detrazioneBase),
         tempi: `${Math.max(1, tMin)}–${Math.max(tMin + 1, tMax)} settimane`,
         zona: zone.label,
-        analisi_zona: `${zone.label}: ${zone.note}. La stima applica un coefficiente territoriale e un correttivo per epoca dell’immobile, ma va confermata con sopralluogo e computo metrico.`,
+        analisi_zona: `${zone.label}: ${zone.note}. Il calcolo applica un coefficiente territoriale e un correttivo per epoca dell’immobile, ma va confermata con sopralluogo e computo metrico.`,
         detrazioni,
         interventi_dettaglio: dettaglio,
         classe_attuale: classeAttuale,
@@ -167,7 +167,7 @@ exports.handler = async function(event) {
           'Prevedere una voce imprevisti: negli immobili datati emergono spesso tracce, sottofondi o impianti non visibili.',
           'Per bagno, cucina e impianti il sopralluogo tecnico è indispensabile: le misure da sole non bastano.'
         ],
-        disclaimer: 'Stima orientativa pre-sopralluogo. Non è computo metrico, preventivo contrattuale o parere fiscale.'
+        disclaimer: 'Calcolo orientativo pre-sopralluogo. Non è computo metrico, preventivo contrattuale o parere fiscale.'
       })
     };
   } catch (err) {
