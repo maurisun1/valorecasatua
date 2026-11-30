@@ -35,8 +35,6 @@ Guide dedicate a casi specifici, una cartella ciascuna, ad esempio:
 In `netlify/functions/`, raggiungibili tramite `/api/...` (vedi `netlify.toml`):
 - `valuation.js` — motore di valutazione
 - `geocode.js`, `places.js` — Google Maps (geocoding e indirizzi)
-- `anthropic.js` — proxy verso l'API di Claude
-- `analizza.js` — stima dei costi di ristrutturazione per provincia
 
 Le chiavi API **non sono nel codice**: si impostano come variabili d'ambiente su Netlify (`ANTHROPIC_API_KEY`, `GOOGLE_MAPS_API_KEY`).
 
