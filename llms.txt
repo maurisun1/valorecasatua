@@ -1,5 +1,5 @@
 # ValoreCasaTua.it
-> Portale informativo per chi vende o valuta un immobile in Lombardia (Milano, Brescia, Bergamo e tutte le province). Metodo basato su dati ufficiali OMI dell'Agenzia delle Entrate: strumenti gratuiti, guide e orientamento informativo senza pressione commerciale. Il sito non svolge attività di mediazione immobiliare.
+> Portale informativo per chi vende o valuta un immobile in Lombardia (Milano, Brescia, Bergamo e tutte le province). Metodo basato su dati ufficiali OMI dell'Agenzia delle Entrate: strumenti gratuiti, guide e orientamento informativo senza pressione commerciale. Se ti serve un consulente per vendere o comprare, ti segue Maurizio Piraino, agente immobiliare abilitato.
 
 ## Situazioni di vendita
 - [Vendere con il mutuo in corso](https://valorecasatua.it/vendere-casa-con-mutuo/): si può vendere con mutuo aperto; al rogito si estingue con il ricavato.
@@ -22,7 +22,7 @@
 - [Vendere casa ricevuta in donazione](https://valorecasatua.it/vendere-casa-ricevuta-in-donazione/): Legge 182/2025, rischi e documenti.
 
 ## Strumenti
-- [Calcolatore del valore](https://valorecasatua.it/valuta/): valutazione orientativa gratuita su dati OMI, senza mediazione immobiliare. La homepage resta il punto di ingresso SEO su Milano e Lombardia.
+- [Calcolatore del valore](https://valorecasatua.it/valuta/): valutazione orientativa gratuita su dati OMI, senza impegno. La homepage resta il punto di ingresso SEO su Milano e Lombardia.
 - [Verifica Casa](https://valorecasatua.it/verifica-casa/): check-up dei documenti e dello stato dell'immobile.
 - [Conviene ristrutturare?](https://valorecasatua.it/conviene-ristrutturare/): impatto della ristrutturazione sul valore.
 - [Quanto costa vendere casa](https://valorecasatua.it/quanto-costa-vendere-casa/): costi e netto della vendita.
@@ -75,7 +75,7 @@
 ## Informazioni legali
 - [Privacy](https://valorecasatua.it/privacy/): informativa sul trattamento dati (Formspree, WhatsApp, cookie).
 - [Cookie](https://valorecasatua.it/cookie/): policy cookie e servizi di terze parti.
-- Il sito non svolge attività di mediazione immobiliare tramite il brand ValoreCasaTua.it.
+- Consulenza e mediazione immobiliare: svolte da Maurizio Piraino, agente immobiliare abilitato (REA BS-639579), su richiesta dell'utente.
 
 ## Aggiornamento
 - Pagine guide e strumenti allineate ai dati OMI 2026; revisione tecnica SEO 6 agosto 2026 (P1 A: glossario, OG situazioni, risposte rapide).
