@@ -2002,7 +2002,7 @@ section.faq#faq .faq-list{margin:0;max-width:none}
 <link rel="stylesheet" href="/assets/vct-conversion.css?v=20260808a">
 <script src="/assets/vct-consent.js?v=20261103a" defer></script>
 <script src="/assets/vct-track.js?v=20261119a" defer></script>
-<script src="/assets/vct-conversion.js?v=20261103a" defer></script>
+<script src="/assets/vct-conversion.js?v=20261208a" defer></script>
 <script src="/assets/vct-ab.js?v=20261103a" defer></script>
 
 <style id="vct-home-convert">
@@ -2496,7 +2496,7 @@ body.valuta-lp{background:#0b1d2c}
       </div>
       <div class="lead-after" id="leadAfter">
         <p class="lead-after-title">Vuoi il quadro completo sui tuoi numeri?</p>
-        <p class="lead-after-sub">La fascia sopra è già il tuo valore indicativo gratuito. Se vuoi il riepilogo, te lo inviamo su WhatsApp o email entro 24 ore lavorative. Nessun impegno di vendita.</p>
+        <p class="lead-after-sub">La fascia sopra è già il tuo valore indicativo gratuito. Se vuoi, lascia la tua email e ricevi subito il riepilogo. Nessun impegno di vendita.</p>
         
 <div class="vct-trust vct-trust-inline" id="trustNearLead">
   <picture><source type="image/webp" srcset="/assets/photos/trust-maurizio-avatar.webp?v=20260802seo"><img src="/assets/photos/trust-maurizio-avatar.jpg?v=20260802seo" alt="Maurizio Piraino, editore di ValoreCasaTua.it" width="112" height="112" loading="lazy" decoding="async"></picture>
@@ -2518,15 +2518,15 @@ body.valuta-lp{background:#0b1d2c}
               <p class="err-msg" id="e-nome">Inserisci il nome.</p>
             </div>
             <div class="fg">
-              <label for="gTel">Telefono *</label>
+              <label for="gTel">WhatsApp (facoltativo)</label>
               <input type="tel" id="gTel" placeholder="333 123 4567" autocomplete="tel">
-<span class="vct-field-hint">Serve per inviarti il riepilogo su WhatsApp entro 24 ore lavorative. Niente spam.</span>
-              <p class="err-msg" id="e-tel">Numero non valido.</p>
+<span class="vct-field-hint">Facoltativo: se vuoi, ti ricontattiamo anche su WhatsApp. Niente spam.</span>
+              <p class="err-msg" id="e-tel">Numero non valido (oppure lascia il campo vuoto).</p>
             </div>
             <div class="fg">
-              <label for="gEmail">Email</label>
+              <label for="gEmail">Email * (ti inviamo subito il riepilogo)</label>
               <input type="email" id="gEmail" placeholder="mario@email.it" autocomplete="email">
-              <p class="err-msg" id="e-email">Inserisci un indirizzo email valido oppure lascia il campo vuoto.</p>
+              <p class="err-msg" id="e-email">Inserisci un indirizzo email valido.</p>
             </div>
           </div>
           <div class="gdpr">
@@ -2537,7 +2537,7 @@ body.valuta-lp{background:#0b1d2c}
           <button class="btn-submit" id="btnLead" type="button" onclick="submitLeadRiepilogo()">
             <i class="fa-solid fa-paper-plane"></i> Invia e ricevi il riepilogo
           </button>
-          <p id="leadThanks" hidden style="text-align:center;margin:14px 0 0;color:#065f46;font-weight:700">Riepilogo richiesto. Ti scriviamo su WhatsApp entro 24 ore lavorative.</p>
+          <p id="leadThanks" hidden style="text-align:center;margin:14px 0 0;color:#065f46;font-weight:700">Fatto! Ti abbiamo inviato il riepilogo via email (controlla anche lo spam).</p>
         </div>
       </div>
       <a href="/verifica-casa/" class="next-cta" id="nextCta">
@@ -3293,7 +3293,26 @@ async function inviaLead(payload, fullAddress, valuation){
     prezzo_mq: ok ? `${fmtK(valuation.result.pMq)} €/mq` : '',
     sorgente:'ValoreCasaTua.it — motore valutazione controllato'
   };
-  return fetch('https://formspree.io/f/xnjrqgro',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});
+  const dettagli=[
+    body.zona?'Zona '+body.zona+(body.zona_codice?' ('+body.zona_codice+')':''):'',
+    body.prezzo_mq?'Prezzo '+body.prezzo_mq:'',
+    body.locali?'Locali '+body.locali:'', body.piano?'Piano '+body.piano:'', body.stato?'Stato '+body.stato:'',
+    body.ascensore?'Ascensore '+body.ascensore:'', body.anno_indicativo?'Anno '+body.anno_indicativo:'',
+    body.classe_energetica?'Classe '+body.classe_energetica:'', body.spazio_esterno?'Esterno '+body.spazio_esterno:'',
+    body.box_posto_auto?'Box '+body.box_posto_auto:'', body.situazione_immobile?'Occupazione '+body.situazione_immobile:'',
+    'Esito: '+body.esito_motore
+  ].filter(Boolean).join(' · ');
+  const out={
+    pagina:'Valuta - calcolatore valore (/valuta)',
+    situazione: body.quando_vendere ? 'Vendita: '+body.quando_vendere : (ok ? 'Valore calcolato' : 'Indirizzo da verificare'),
+    nome:body.nome, email:body.email, whatsapp:body.telefono||'',
+    indirizzo:body.indirizzo||body.citta||'', tipo:body.tipo_immobile||'', mq:String(body.mq||''),
+    messaggio:dettagli, privacy:'sì', guida_path:'/guide/'
+  };
+  if(ok && body.valore_stimato) out.fascia=body.valore_stimato;
+  const r=await fetch('https://hook.eu1.make.com/ugxojxxkwccr991dovcwj9mdl4iy31i0',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(out)});
+  if(!r.ok) throw new Error('http '+r.status);
+  return r;
 }
 
 function mostraErroreValutazione(message, data){
@@ -3344,8 +3363,8 @@ async function submitLeadRiepilogo(){
   document.querySelectorAll('#leadAfter .err-msg').forEach(e=>e.classList.remove('on'));
   let ok=true;
   if(!payload.nome){document.getElementById('e-nome')?.classList.add('on');ok=false;}
-  if(!payload.telefono||payload.telefono.replace(/\D/g,'').length<9){document.getElementById('e-tel')?.classList.add('on');ok=false;}
-  if(payload.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)){document.getElementById('e-email')?.classList.add('on');ok=false;}
+  if(payload.telefono && payload.telefono.replace(/\D/g,'').length<9){document.getElementById('e-tel')?.classList.add('on');ok=false;}
+  if(!payload.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)){document.getElementById('e-email')?.classList.add('on');ok=false;}
   if(!gdpr){document.getElementById('e-gdpr')?.classList.add('on');ok=false;}
   if(!ok) return;
 

@@ -645,7 +645,26 @@ async function inviaLead(payload, fullAddress, valuation){
     prezzo_mq: ok ? `${fmtK(valuation.result.pMq)} €/mq` : '',
     sorgente:'ValoreCasaTua.it — motore valutazione controllato'
   };
-  return fetch('https://formspree.io/f/xnjrqgro',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});
+  const dettagli=[
+    body.zona?'Zona '+body.zona+(body.zona_codice?' ('+body.zona_codice+')':''):'',
+    body.prezzo_mq?'Prezzo '+body.prezzo_mq:'',
+    body.locali?'Locali '+body.locali:'', body.piano?'Piano '+body.piano:'', body.stato?'Stato '+body.stato:'',
+    body.ascensore?'Ascensore '+body.ascensore:'', body.anno_indicativo?'Anno '+body.anno_indicativo:'',
+    body.classe_energetica?'Classe '+body.classe_energetica:'', body.spazio_esterno?'Esterno '+body.spazio_esterno:'',
+    body.box_posto_auto?'Box '+body.box_posto_auto:'', body.situazione_immobile?'Occupazione '+body.situazione_immobile:'',
+    'Esito: '+body.esito_motore
+  ].filter(Boolean).join(' · ');
+  const out={
+    pagina:'Home - calcolatore valore (/)',
+    situazione: body.quando_vendere ? 'Vendita: '+body.quando_vendere : (ok ? 'Valore calcolato' : 'Indirizzo da verificare'),
+    nome:body.nome, email:body.email, whatsapp:body.telefono||'',
+    indirizzo:body.indirizzo||body.citta||'', tipo:body.tipo_immobile||'', mq:String(body.mq||''),
+    messaggio:dettagli, privacy:'sì', guida_path:'/guide/'
+  };
+  if(ok && body.valore_stimato) out.fascia=body.valore_stimato;
+  const r=await fetch('https://hook.eu1.make.com/ugxojxxkwccr991dovcwj9mdl4iy31i0',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(out)});
+  if(!r.ok) throw new Error('http '+r.status);
+  return r;
 }
 
 function mostraErroreValutazione(message, data){
@@ -698,8 +717,8 @@ async function submitLeadRiepilogo(){
   let ok=true;
   if(!payload.quando_vendere){document.getElementById('e-quando')?.classList.add('on');ok=false;}
   if(!payload.nome){document.getElementById('e-nome')?.classList.add('on');ok=false;}
-  if(!payload.telefono||payload.telefono.replace(/\D/g,'').length<9){document.getElementById('e-tel')?.classList.add('on');ok=false;}
-  if(payload.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)){document.getElementById('e-email')?.classList.add('on');ok=false;}
+  if(payload.telefono && payload.telefono.replace(/\D/g,'').length<9){document.getElementById('e-tel')?.classList.add('on');ok=false;}
+  if(!payload.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)){document.getElementById('e-email')?.classList.add('on');ok=false;}
   if(!gdpr){document.getElementById('e-gdpr')?.classList.add('on');ok=false;}
   if(!ok) return;
 
@@ -716,7 +735,7 @@ async function submitLeadRiepilogo(){
     updateWaAnalisi(payload.nome);
   }catch(err){
     console.error(err);
-    if(btn){btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-paper-plane"></i> Voglio l\'analisi di mercato';}
+    if(btn){btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-paper-plane"></i> Invia e ricevi il riepilogo';}
     alert('Invio non riuscito. Riprova o scrivici su WhatsApp.');
   }
 }

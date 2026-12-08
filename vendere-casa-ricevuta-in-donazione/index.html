@@ -337,7 +337,7 @@ button.btn-submit {
 <link rel="stylesheet" href="/assets/vct-conversion.css?v=20260808a">
 <script src="/assets/vct-consent.js?v=20261103a" defer></script>
 <script src="/assets/vct-track.js?v=20261119a" defer></script>
-<script src="/assets/vct-conversion.js?v=20261103a" defer></script>
+<script src="/assets/vct-conversion.js?v=20261208a" defer></script>
 <script src="/assets/vct-ab.js?v=20261103a" defer></script>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Posso vendere una casa ricevuta in donazione?","acceptedAnswer":{"@type":"Answer","text":"Sì. Dopo la riforma la vendita è generalmente più semplice, ma la situazione va verificata dal notaio in base alle date e alla storia familiare."}},{"@type":"Question","name":"Quanti anni devono passare per vendere una casa donata?","acceptedAnswer":{"@type":"Answer","text":"Dipende soprattutto da quando si è aperta la successione del donante. Se il donante è vivo o è morto dopo il 18 dicembre 2025 si applica la Legge 182/2025 e l’acquirente è tutelato: si può vendere senza attese. Se è morto prima, la vecchia disciplina resta solo se un erede ha trascritto la domanda di riduzione o un’opposizione entro il 18 giugno 2026: lo verifica il notaio."}},{"@type":"Question","name":"La riforma vale anche per donazioni vecchie?","acceptedAnswer":{"@type":"Answer","text":"Sì, con un regime transitorio. Conta la data di apertura della successione, non quella della donazione. Per le successioni aperte prima del 18 dicembre 2025, gli eredi avevano tempo fino al 18 giugno 2026 per notificare e trascrivere la domanda di riduzione o un atto di opposizione: se non risulta nulla nei registri, vale anche per loro la tutela del terzo acquirente."}},{"@type":"Question","name":"Si paga la plusvalenza se vendo una casa ricevuta in donazione?","acceptedAnswer":{"@type":"Answer","text":"Solo se vendi entro 5 anni dall’acquisto fatto dal donante (non dalla donazione) e la casa non è stata la tua abitazione principale per la maggior parte del periodo. Il costo di riferimento è quello pagato dal donante. Sul guadagno si paga il 26%."}},{"@type":"Question","name":"La casa donata vale meno in vendita?","acceptedAnswer":{"@type":"Answer","text":"Non necessariamente. Con documentazione chiara e provenienza spiegata bene spesso non serve uno sconto automatico: contano trasparenza e prezzo coerente con il mercato."}}],"dateModified":"2026-10-24"}</script>
@@ -428,15 +428,16 @@ button.btn-submit {
   <p class="vct-lead-eye">Gratuito · Riservato</p>
   <h2>Verifica l’impatto della donazione sulla vendita</h2>
   <p class="sub">Hai ricevuto casa in donazione e vuoi venderla? Raccontaci la situazione: ti orientiamo sui passi da fare.</p>
-  <form action="https://formspree.io/f/xnjrqgro" method="POST">
+  <form action="https://hook.eu1.make.com/ugxojxxkwccr991dovcwj9mdl4iy31i0" method="POST">
+    <input type="text" name="hp" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <input type="hidden" name="_subject" value="Donazione – nuova richiesta">
     <input type="hidden" name="_next" value="https://valorecasatua.it/grazie/">
     <input type="hidden" name="origine" value="Donazione">
     <div class="vct-lead-grid">
       <div class="vct-field"><label>Nome e cognome *</label><input type="text" name="nome" placeholder="Es. Marco Rossi" required></div>
-      <div class="vct-field"><label>WhatsApp * (per inviarti il riepilogo)</label><input type="tel" name="telefono" placeholder="Es. 348 000 0000" required>
-<span class="vct-field-hint">Serve per inviarti il riepilogo su WhatsApp entro 24 ore lavorative. Niente spam.</span></div>
-      <div class="vct-field"><label>Email</label><input type="email" name="email" placeholder="Es. marco@email.it"></div>
+      <div class="vct-field"><label>WhatsApp (facoltativo)</label><input type="tel" name="telefono" placeholder="Es. 348 000 0000">
+<span class="vct-field-hint">Facoltativo: se vuoi, ti ricontattiamo anche su WhatsApp. Niente spam.</span></div>
+      <div class="vct-field"><label>Email * (ti inviamo subito il riepilogo)</label><input type="email" name="email" placeholder="Es. marco@email.it" required></div>
       <div class="vct-field"><label>Comune dell'immobile *</label><input type="text" name="comune" placeholder="Es. Milano, Brescia, Bergamo…" required></div>
       <div class="vct-field full"><label>Note (opzionale)</label><textarea name="messaggio" placeholder="Descrivi la situazione: anno della donazione, se hai un mutuo, se ci sono altri eredi…"></textarea></div>
     </div>
@@ -445,7 +446,7 @@ button.btn-submit {
 
     <button type="submit" class="vct-lead-btn">Verifica l’impatto della donazione →</button>
   </form>
-  <p class="vct-note">Ti scriviamo su WhatsApp o email entro 24 ore lavorative. Nessun obbligo. Riservatezza assicurata.</p>
+  <p class="vct-note">Ricevi subito il riepilogo via email. Nessun obbligo. Riservatezza assicurata.</p>
 </div>
 </div>
 </section>

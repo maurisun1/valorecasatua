@@ -73,7 +73,7 @@
 - [Il progetto ValoreCasaTua](https://valorecasatua.it/chi-siamo/): portale informativo su valore immobiliare in Lombardia, metodo OMI e strumenti gratuiti.
 
 ## Informazioni legali
-- [Privacy](https://valorecasatua.it/privacy/): informativa sul trattamento dati (Formspree, WhatsApp, cookie).
+- [Privacy](https://valorecasatua.it/privacy/): informativa sul trattamento dati (Make, Brevo, WhatsApp, cookie).
 - [Cookie](https://valorecasatua.it/cookie/): policy cookie e servizi di terze parti.
 - Consulenza e mediazione immobiliare: svolte da Maurizio Piraino, agente immobiliare abilitato (REA BS-639579), su richiesta dell'utente.
 

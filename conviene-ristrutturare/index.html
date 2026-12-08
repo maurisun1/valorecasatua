@@ -618,7 +618,7 @@ button.btn-submit {
 <link rel="stylesheet" href="/assets/vct-conversion.css?v=20260808a">
 <script src="/assets/vct-consent.js?v=20261103a" defer></script>
 <script src="/assets/vct-track.js?v=20261119a" defer></script>
-<script src="/assets/vct-conversion.js?v=20261103a" defer></script>
+<script src="/assets/vct-conversion.js?v=20261208a" defer></script>
 <script src="/assets/vct-ab.js?v=20261103a" defer></script>
 </head>
 <body>
@@ -859,7 +859,7 @@ button.btn-submit {
 
         <div class="lead-capture">
           <h4>Vuoi un approfondimento personalizzato?</h4>
-          <p>Il calcolo sopra è già il risultato. Lascia WhatsApp solo se vuoi un approfondimento personalizzato entro 24 ore.</p>
+          <p>Il calcolo sopra è già il risultato. Lascia la tua email se vuoi ricevere subito il riepilogo.</p>
           <div class="lc-grid">
             <input id="leadName" type="text" placeholder="Il tuo nome">
             <input id="leadTel" type="tel" placeholder="WhatsApp / telefono">
@@ -934,15 +934,16 @@ button.btn-submit {
 <div class="vct-lead-card">
   <p class="vct-lead-eye">Gratuito · Senza impegno</p>
   <h2>Vuoi capire se conviene davvero?</h2>
-  <p class="sub">Dopo il calcolatore, se ti serve un confronto sui numeri: ti scriviamo su WhatsApp entro 24 ore. Nessun obbligo.</p>
-  <form action="https://formspree.io/f/xnjrqgro" method="POST">
+  <p class="sub">Dopo il calcolatore, se ti serve un confronto sui numeri, ricevi subito il riepilogo via email. Nessun obbligo.</p>
+  <form action="https://hook.eu1.make.com/ugxojxxkwccr991dovcwj9mdl4iy31i0" method="POST">
+    <input type="text" name="hp" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <input type="hidden" name="_subject" value="Ristruttura – nuova richiesta">
     <input type="hidden" name="_next" value="https://valorecasatua.it/grazie/">
     <div class="vct-lead-grid">
       <div class="vct-field"><label>Nome e cognome *</label><input type="text" name="nome" placeholder="Es. Marco Rossi" required></div>
-      <div class="vct-field"><label>WhatsApp * (per inviarti il riepilogo)</label><input type="tel" name="telefono" placeholder="Es. 348 000 0000" required>
-<span class="vct-field-hint">Serve per inviarti il riepilogo su WhatsApp entro 24 ore lavorative. Niente spam.</span></div>
-      <div class="vct-field"><label>Email</label><input type="email" name="email" placeholder="Es. marco@email.it"></div>
+      <div class="vct-field"><label>WhatsApp (facoltativo)</label><input type="tel" name="telefono" placeholder="Es. 348 000 0000">
+<span class="vct-field-hint">Facoltativo: se vuoi, ti ricontattiamo anche su WhatsApp. Niente spam.</span></div>
+      <div class="vct-field"><label>Email * (ti inviamo subito il riepilogo)</label><input type="email" name="email" placeholder="Es. marco@email.it" required></div>
       <div class="vct-field"><label>Comune dell'immobile *</label><input type="text" name="comune" placeholder="Es. Milano, Brescia, Bergamo…" required></div>
       <div class="vct-field full"><label>Note (opzionale)</label><textarea name="messaggio" placeholder="Descrivi brevemente l'immobile e i lavori che stai valutando…"></textarea></div>
     </div>
@@ -951,7 +952,7 @@ button.btn-submit {
 
     <button type="submit" class="vct-lead-btn">Ricevi orientamento sui lavori →</button>
   </form>
-  <p class="vct-note">Ti scriviamo su WhatsApp o email entro 24 ore lavorative. Nessun obbligo.</p>
+  <p class="vct-note">Ricevi subito il riepilogo via email. Nessun obbligo.</p>
 </div>
 </div>
 </section>
@@ -1230,7 +1231,7 @@ document.getElementById('waBtn').addEventListener('click',()=>{
     var statoSel=document.getElementById('stato').selectedOptions[0];
     var provN = last ? (provData[last.prov]?provData[last.prov][0]:last.prov) : (document.getElementById('provincia').selectedOptions[0]?document.getElementById('provincia').selectedOptions[0].text:'');
     var dett = last ? ('Mq '+last.mq+' \u00b7 Stato '+(statoSel?statoSel.text:'-')+' \u00b7 Interventi: '+last.keys.join(', ')+' \u00b7 Valore attuale '+euro(last.valoreAttuale)+' \u00b7 Vantaggio '+euro(last.vantaggio)) : 'Calcolo non eseguito';
-    try{fetch('https://formspree.io/f/xnjrqgro',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({origine:'Ristrutturazione',nome:nome||'-',telefono:tel,comune:(document.getElementById('comune').value||provN||'-'),dettagli:dett})}).catch(function(){});}catch(e){}
+    try{fetch('https://hook.eu1.make.com/ugxojxxkwccr991dovcwj9mdl4iy31i0',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pagina:'Conviene ristrutturare - WhatsApp (/conviene-ristrutturare)',situazione:'Ristrutturare prima di vendere',nome:nome||'',whatsapp:tel,indirizzo:(document.getElementById('comune').value||provN||''),messaggio:dett,privacy:'whatsapp',guida_path:'/conviene-ristrutturare/'})}).catch(function(){});}catch(e){}
   }
   window.open("https://wa.me/"+WA_NUMBER+"?text="+msg,'_blank');
 });
