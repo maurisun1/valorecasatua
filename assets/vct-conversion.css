@@ -175,3 +175,16 @@ button.btn-primary,
   border-radius:12px;padding:12px 14px;font-size:13.5px;font-weight:700;
   color:var(--text,#1a2e3b);text-align:center;
 }
+
+/* ===== 2026-12: un solo colore per l'azione principale (oro, come "Calcola il valore" nel menu) ===== */
+:root{--vct-cta-bg:linear-gradient(135deg,#d6b35a,#a67c1a);--vct-cta-ink:#231a07;--vct-cta-shadow:0 12px 28px rgba(166,124,26,.30)}
+.hero-main-cta,section.hero .hero-main-cta,
+#form .btn-next,#form .btn-submit,.btn-next,.btn-submit,
+.vct-lead-btn,.vct-btn-primary{background:var(--vct-cta-bg)!important;color:var(--vct-cta-ink)!important;box-shadow:var(--vct-cta-shadow)!important;border:0!important}
+.hero-main-cta:hover,.btn-next:hover,.btn-submit:hover,.vct-lead-btn:hover,.vct-btn-primary:hover{filter:brightness(1.05)}
+.hero-main-cta i,.btn-next i,.btn-submit i,.vct-lead-btn i{color:var(--vct-cta-ink)!important}
+/* indicatore "scorri" rimosso: si sovrapponeva al riquadro sotto il pulsante */
+.hero-scroll{display:none!important}
+/* telefono: il pulsante WhatsApp compare dopo il primo schermo, così non copre il riquadro in alto */
+@media(max-width:700px){.wa-float{opacity:0;pointer-events:none;transition:opacity .3s}.wa-float.vct-show{opacity:1;pointer-events:auto}}
+.vct-nowrap{white-space:nowrap}

@@ -1836,7 +1836,7 @@ section.faq#faq .faq-list{margin:0;max-width:none}
 </style>
 
 
-<link rel="stylesheet" href="/assets/vct-conversion.css?v=20260808a">
+<link rel="stylesheet" href="/assets/vct-conversion.css?v=20261208b">
 <script src="/assets/vct-consent.js?v=20261103a" defer></script>
 <script src="/assets/vct-track.js?v=20261119a" defer></script>
 <script src="/assets/vct-conversion.js?v=20261208a" defer></script>
@@ -1861,6 +1861,7 @@ section.faq#faq .faq-list{margin:0;max-width:none}
 @media(max-width:760px){#zoneCollapse>summary.map-teaser{grid-template-columns:1fr;padding:24px 20px;gap:18px}.map-teaser .mt-map{order:-1;max-width:300px;margin:0 auto}.map-teaser .mt-btn{align-self:stretch;text-align:center}}
 </style>
 <style id="vct-osm-tone">.vct-osm-tiles{filter:grayscale(.9) brightness(1.06) contrast(.92) sepia(.08)}</style>
+<style id="vct-cta-oro">html body section.hero.hero--photo a.hero-main-cta,html body section.hero a.hero-main-cta{background:linear-gradient(135deg,#d6b35a,#a67c1a)!important;color:#231a07!important;box-shadow:0 12px 28px rgba(166,124,26,.30)!important;border:0!important}html body section.hero a.hero-main-cta i{color:#231a07!important}</style>
 </head>
 <body>
 
@@ -1936,7 +1937,7 @@ section.faq#faq .faq-list{margin:0;max-width:none}
   <div class="hero-inner">
     <div class="hero-copy">
       <div class="hero-badge">Specializzato Milano &amp; Lombardia</div>
-      <h1>A Milano un trilocale di 90 m² vale circa <em>€ <span data-omi="milano.mediana*90|r10000">450.000</span></em>. Il tuo quanto?</h1>
+      <h1>A Milano un trilocale di <span class="vct-nowrap">90 m²</span> vale circa <em>€ <span data-omi="milano.mediana*90|r10000">450.000</span></em>. Il tuo quanto?</h1>
       <p class="hero-sub">Scopri il <strong>valore immobiliare</strong> della tua casa: fascia orientativa con dati OMI e caratteristiche dell’immobile. Gratuita e senza impegno.</p>
       <div class="hero-actions">
         <a href="#form" class="hero-main-cta"><i class="fa-solid fa-magnifying-glass-chart"></i> Calcola il valore</a>
@@ -2876,5 +2877,6 @@ section.faq#faq .faq-list{margin:0;max-width:none}
   });
 })();
 </script>
+<script>(function(){var w=document.querySelector(".wa-float");if(!w)return;function f(){if(window.scrollY>window.innerHeight*0.8)w.classList.add("vct-show");else w.classList.remove("vct-show")}window.addEventListener("scroll",f,{passive:true});f()})();</script>
 </body>
 </html>
