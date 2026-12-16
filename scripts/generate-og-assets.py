@@ -105,7 +105,7 @@ def add_bg_decor(img: Image.Image) -> Image.Image:
 def render_category(filename: str, cfg: dict) -> Path:
     img = Image.new("RGB", (W, H), COLORS["bg"])
     img, draw = add_bg_decor(img)
-    draw_house_icon(draw, 72, 72, 1.15)
+    img.paste(Image.open(ROOT / "assets" / "brand" / "logo-schema.svg.png").convert("RGB").resize((60, 60)), (72, 72))
 
     font_label = load_font(22, bold=True)
     font_brand = load_font(28, bold=True)
@@ -135,26 +135,9 @@ def render_category(filename: str, cfg: dict) -> Path:
 
 
 def render_logo() -> Path:
-    size = 512
-    img = Image.new("RGB", (size, size), COLORS["bg"])
-    draw = ImageDraw.Draw(img)
-
-    draw.ellipse((24, 24, size - 24, size - 24), outline=COLORS["line"], width=2)
-    draw_house_icon(draw, size // 2 - 44, 120, 1.4)
-
-    font_brand = load_font(42, bold=True)
-    font_tag = load_font(20, bold=False)
-    brand = "ValoreCasaTua.it"
-    bbox = draw.textbbox((0, 0), brand, font=font_brand)
-    tw = bbox[2] - bbox[0]
-    draw.text(((size - tw) // 2, 300), brand, fill=COLORS["ink"], font=font_brand)
-    tag = "Portale informativo · Lombardia"
-    bbox = draw.textbbox((0, 0), tag, font=font_tag)
-    tw = bbox[2] - bbox[0]
-    draw.text(((size - tw) // 2, 365), tag, fill=COLORS["muted"], font=font_tag)
-
+    """Logo Organization: il marchio ValoreCasaTua (assets/brand/logo-schema.svg.png)."""
     path = ASSETS / "logo-valorecasatua.jpg"
-    img.save(path, "JPEG", quality=90, optimize=True)
+    Image.open(ASSETS / "brand" / "logo-schema.svg.png").convert("RGB").resize((512, 512)).save(path, "JPEG", quality=92)
     return path
 
 

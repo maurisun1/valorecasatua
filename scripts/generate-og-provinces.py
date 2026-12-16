@@ -82,7 +82,7 @@ def render_province(slug: str, name: str) -> Path:
         img = Image.blend(img, overlay, alpha / 100)
         draw = ImageDraw.Draw(img)
 
-    draw_house_icon(draw, 72, 72, 1.15)
+    img.paste(Image.open(ROOT / "assets" / "brand" / "logo-schema.svg.png").convert("RGB").resize((60, 60)), (72, 72))
 
     font_label = load_font(22, bold=True)
     font_brand = load_font(28, bold=True)
