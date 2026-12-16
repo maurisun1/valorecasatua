@@ -833,7 +833,8 @@ function fillAndScroll(city){
 }
 function styleProv(f){
   const nm=f.properties.prov_name;const p=PROV_PRICE[nm]||2000;
-  return{fillColor:priceColor(p),color:'rgba(255,255,255,.7)',weight:1.5,fillOpacity:0.6,opacity:1};
+  const zin=(typeof mapInst!=='undefined'&&mapInst&&mapInst.getZoom&&mapInst.getZoom()>=10);
+  return{fillColor:priceColor(p),color:'rgba(255,255,255,.7)',weight:1.5,fillOpacity:zin?0.07:0.6,opacity:1};
 }
 async function loadGeo(){
   try{const r=await fetch('/data/lombardia-province.geojson');return await r.json();}catch(e){return null;}
@@ -962,7 +963,7 @@ async function initMapWhenReady(){
       vctAddBasemap(mapInst);
       
       const geo=await loadGeo();
-      if(geo){geoLayer=L.geoJSON(geo,{style:styleProv,onEachFeature:(f,layer)=>{layer.on({mouseover(){this.setStyle({fillOpacity:0.85,weight:2.5,color:'white'});this.bringToFront();},mouseout(){geoLayer.resetStyle(this);}});}}).addTo(mapInst);}
+      if(geo){geoLayer=L.geoJSON(geo,{style:styleProv,onEachFeature:(f,layer)=>{layer.on({mouseover(){if(mapInst.getZoom()<10){this.setStyle({fillOpacity:0.85,weight:2.5,color:'white'});this.bringToFront();}},mouseout(){geoLayer.resetStyle(this);}});}}).addTo(mapInst);mapInst.on('zoomend',function(){if(geoLayer)geoLayer.setStyle(styleProv);});}
       renderMarkers();
     }
     var loader=document.getElementById('mapLoader');

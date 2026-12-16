@@ -1899,7 +1899,7 @@ section.faq#faq .faq-list{margin:0;max-width:none}
 .vh2-eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#e3c27a}
 .vh2-done{font-size:12px;font-weight:700;background:rgba(63,193,174,.25);color:#bff0e6;padding:5px 10px;border-radius:999px}
 .vh2-card-where{font-size:15px;color:rgba(255,255,255,.84)}
-.vh2-card-val{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(1.8rem,2.8vw,2.5rem);line-height:1.15;margin:10px 0 6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.vh2-card-val{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(1.6rem,2.5vw,2.2rem);line-height:1.15;margin:10px 0 6px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .vh2-card-note{font-size:14px;color:rgba(255,255,255,.8)}
 .vh2-bar{position:relative;height:10px;border-radius:999px;background:linear-gradient(90deg,#3fc1ae,#e3c27a);margin:22px 0 8px}
 .vh2-bar span{position:absolute;left:52%;top:-6px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.35)}
@@ -1924,11 +1924,14 @@ section.faq#faq .faq-list{margin:0;max-width:none}
 @keyframes vh2Up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:no-preference){.vh2-card{animation:vh2Up .8s .15s both}.vh2-float{animation:vh2Up .8s .45s both}}
 @media (max-width:1000px){.vh2-inner{grid-template-columns:1fr}.vh2-visual{min-height:0}.vh2-card{position:relative;top:0;width:100%}.vh2-float{display:none}.vh2-shade{background:linear-gradient(180deg,rgba(12,35,52,.55) 0%,rgba(12,35,52,.4) 22%,rgba(12,35,52,.9) 48%,#0c2334 100%)}.vh2-photo{height:60%;object-position:62% 30%}.vh2{min-height:0;background:#0c2334}.vh2-trust{grid-template-columns:repeat(2,minmax(0,1fr))}.vh2-trust>div:nth-child(2){border-right:0}.vh2-trust>div:nth-child(-n+2){border-bottom:1px solid rgba(12,35,52,.08)}.vh2-099-in{grid-template-columns:1fr}}
-@media (max-width:560px){.vh2-form{flex-direction:column}.vh2-btn{width:100%}.vh2-card{padding:20px}.vh2-chips,.vh2-bar-lbl{display:none}.vh2-trust>div{padding:16px 14px}.vh2-trust b{font-size:14px}}
+@media (max-width:560px){.vh2-card-val{white-space:normal}.vh2-form{flex-direction:column}.vh2-btn{width:100%}.vh2-card{padding:20px}.vh2-chips,.vh2-bar-lbl{display:none}.vh2-trust>div{padding:16px 14px}.vh2-trust b{font-size:14px}}
 section.vh2{padding:calc(var(--nav) + 36px) clamp(18px,4.5vw,64px) 56px!important}
 section.vh2-099{padding:56px clamp(18px,4.5vw,64px)!important}
 .vh2 h1{color:#fff!important}.vh2 h1 em{color:#e3c27a!important}
 .vh2-trust+section,.vh2-trust+.vh2-099+section,#form{margin-top:0!important}
+.form-card input[type=range]#mqR{-webkit-appearance:none;appearance:none;height:6px!important;min-height:6px!important;padding:0!important;border:0!important;border-radius:999px!important;background:#d9e7e3!important;box-shadow:none!important;align-self:center;cursor:pointer}
+.form-card input[type=range]#mqR::-moz-range-track{height:6px;border-radius:999px;background:#d9e7e3}
+.form-card input[type=range]#mqR::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#1a7a6f;border:2px solid #fff}
 .form-card .fc-header h2{color:#fff!important}.form-card .fc-header p{color:rgba(255,255,255,.85)!important;opacity:1!important}
 @media (max-width:1000px){section.vh2{padding:calc(var(--nav) + 150px) clamp(18px,4.5vw,64px) 48px!important}}
 @media (max-width:560px){section.vh2{padding:calc(var(--nav) + 120px) 18px 32px!important}section.vh2-099{padding:36px 14px!important}}
@@ -2052,13 +2055,13 @@ document.addEventListener('DOMContentLoaded',function(){
       </a>
       <p class="vh2-src">Calcolo: mediana delle zone OMI di Milano, € <span data-omi="milano.mediana">5.025</span>/m² (Agenzia Entrate – OMI, 1° semestre 2026) × 90 m². <a href="/calcolo-netto-vendita-casa/">Pensi di vendere? Calcola quanto ti resta in tasca →</a></p>
     </div>
-    <!-- Scheda di esempio: valori OMI zona D12 (Città Studi), 1° sem. 2026 × 90 m². Aggiornare con il nuovo semestre OMI. -->
+    <!-- Scheda di esempio: risultato reale dello strumento del 16/12/2026 per Via Pascoli 10 Milano, 90 m², 2° piano, ascensore, stato buono. Aggiornare con il nuovo semestre OMI. -->
     <div class="vh2-visual" aria-label="Esempio di risultato">
       <div class="vh2-card">
         <div class="vh2-card-top"><span class="vh2-eyebrow">Esempio di risultato</span><span class="vh2-done">● Calcolo completato</span></div>
-        <div class="vh2-card-where">Trilocale · 90 m² · Città Studi, Milano</div>
-        <div class="vh2-card-val">€ <span class="vh2-count" data-to="351000">351.000</span> – <span class="vh2-count" data-to="495000">495.000</span></div>
-        <div class="vh2-card-note">Valore indicativo · OMI zona D12: € 3.900–5.500/m²</div>
+        <div class="vh2-card-where">Trilocale · 90 m² · 2° piano · Città Studi, Milano</div>
+        <div class="vh2-card-val">€ <span class="vh2-count" data-to="407000">407.000</span> – € <span class="vh2-count" data-to="574000">574.000</span></div>
+        <div class="vh2-card-note">Valore indicativo: € 491.000 · zona OMI D12 (Piola, Argonne)</div>
         <div class="vh2-bar" aria-hidden="true"><span></span></div>
         <div class="vh2-bar-lbl" aria-hidden="true"><span>Stato da rinnovare</span><span>Ristrutturato</span></div>
         <div class="vh2-chips"><div><small>Locali</small><b>3 locali</b></div><div><small>Fonte</small><b>OMI 2026</b></div><div><small>Riepilogo</small><b>PDF gratis</b></div></div>
@@ -2386,21 +2389,21 @@ document.addEventListener('DOMContentLoaded',function(){
 <section class="premium-strip">
   <div class="premium-strip-inner">
     <a class="proof-card featured" href="#form">
-      <span class="proof-media"><picture><source type="image/webp" srcset="/assets/photos/proof-stima-640.webp?v=20260802seo 640w, /assets/photos/proof-stima-900.webp?v=20261216 900w, /assets/photos/proof-stima.webp?v=20260802seo 1400w" sizes="(max-width: 700px) 92vw, 440px"><img src="/assets/photos/proof-stima.jpg?v=20260802seo" alt="Valore indicativo immediato dell'immobile" width="640" height="360" loading="lazy" decoding="async"></picture></span>
+      <span class="proof-media"><picture><source type="image/webp" srcset="/assets/photos/shot-valore-640.webp?v=20261216 640w, /assets/photos/shot-valore-900.webp?v=20261216 900w, /assets/photos/shot-valore.webp?v=20261216 1400w" sizes="(max-width: 700px) 92vw, 440px"><img src="/assets/photos/shot-valore.jpg?v=20261216" alt="Schermata reale del risultato: fascia di valore indicativa, prezzo al m² e zona OMI" width="640" height="360" loading="lazy" decoding="async"></picture></span>
       <span class="proof-body">
         <h3>Valore indicativo immediato</h3>
         <p>Una fascia indicativa per capire da dove partire.</p>
       </span>
     </a>
     <a class="proof-card" href="#zone">
-      <span class="proof-media"><picture><source type="image/webp" srcset="/assets/photos/proof-zona-640.webp?v=20260802seo 640w, /assets/photos/proof-zona-900.webp?v=20261216 900w, /assets/photos/proof-zona.webp?v=20260802seo 1400w" sizes="(max-width: 700px) 92vw, 440px"><img src="/assets/photos/proof-zona.jpg?v=20260802seo" alt="Valutazione basata sulla zona" width="640" height="360" loading="lazy" decoding="async"></picture></span>
+      <span class="proof-media"><picture><source type="image/webp" srcset="/assets/photos/shot-zona-640.webp?v=20261216 640w, /assets/photos/shot-zona-900.webp?v=20261216 900w, /assets/photos/shot-zona.webp?v=20261216 1400w" sizes="(max-width: 700px) 92vw, 440px"><img src="/assets/photos/shot-zona.jpg?v=20261216" alt="Schermata reale della mappa dei prezzi al m² per zona a Milano" width="640" height="360" loading="lazy" decoding="async"></picture></span>
       <span class="proof-body">
         <h3>Zona</h3>
         <p>La valutazione parte dall’indirizzo e dai riferimenti territoriali disponibili.</p>
       </span>
     </a>
     <a class="proof-card" href="#form">
-      <span class="proof-media"><picture><source type="image/webp" srcset="/assets/photos/proof-riepilogo-640.webp?v=20260802seo 640w, /assets/photos/proof-riepilogo-900.webp?v=20261216 900w, /assets/photos/proof-riepilogo.webp?v=20260802seo 1400w" sizes="(max-width: 700px) 92vw, 440px"><img src="/assets/photos/proof-riepilogo.jpg?v=20260802seo" alt="Riepilogo chiaro della valutazione" width="640" height="360" loading="lazy" decoding="async"></picture></span>
+      <span class="proof-media"><picture><source type="image/webp" srcset="/assets/photos/shot-riepilogo-640.webp?v=20261216 640w, /assets/photos/shot-riepilogo-900.webp?v=20261216 900w, /assets/photos/shot-riepilogo.webp?v=20261216 1400w" sizes="(max-width: 700px) 92vw, 440px"><img src="/assets/photos/shot-riepilogo.jpg?v=20261216" alt="Schermata reale del riepilogo del valore indicativo" width="640" height="360" loading="lazy" decoding="async"></picture></span>
       <span class="proof-body">
         <h3>Riepilogo chiaro</h3>
         <p>Range, prezzo al m² e note essenziali in un formato leggibile.</p>
@@ -2770,7 +2773,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <!-- WA FLOAT -->
 <a href="https://wa.me/393516292353" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
 
-<script src="/assets/js/home.js?v=20261208a" defer></script>
+<script src="/assets/js/home.js?v=20261216a" defer></script>
 
 <script>
 (function(){
