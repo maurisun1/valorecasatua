@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FONT_DIR = Path(__file__).resolve().parent / "fonts"
 COVER_DIR = ROOT / "assets" / "covers"
 LOGO_PATH = ROOT / "assets" / "brand" / "logo-schema.svg.png"
+MARK_ON_DARK = ROOT / "assets" / "brand" / "logo-mark-on-dark.png"
 SITEMAP = ROOT / "sitemap.xml"
 SITEMAP_IMAGES = ROOT / "sitemap-images.xml"
 ORIGIN = "https://valorecasatua.it"
@@ -175,7 +176,7 @@ def render(title: str, key: str | None, dest: Path) -> None:
     canvas = Image.new("RGB", (W, H), CREAM)
     draw = ImageDraw.Draw(canvas)
     draw.rectangle((0, 0, 14, H), fill=TEAL)
-    draw.rectangle((900, 0, W, H), fill=TEAL_SOFT)
+    draw.rectangle((900, 0, W, H), fill=NAVY)
     draw.rectangle((900, 0, 906, H), fill=GOLD)
 
     logo = load_logo(92)
@@ -205,8 +206,11 @@ def render(title: str, key: str | None, dest: Path) -> None:
             stat = font("PlayfairDisplay-600.ttf", stat.size - 2)
         draw.text((48, y + 56), key, font=stat, fill=TEAL)
 
-    big = load_logo(210)
-    canvas.paste(big, (945, 232), big)
+    mark = Image.open(MARK_ON_DARK).convert("RGBA")
+    mw = 190
+    mh = round(mark.height * mw / mark.width)
+    mark = mark.resize((mw, mh), Image.Resampling.LANCZOS)
+    canvas.paste(mark, (906 + (W - 906 - mw) // 2, (H - mh) // 2), mark)
 
     dest.parent.mkdir(parents=True, exist_ok=True)
     canvas.save(dest, "WEBP", quality=82, method=6)
