@@ -23,7 +23,7 @@ COLORS = {
 
 CATEGORIES = {
     "og-home.jpg": {
-        "eyebrow": "STIMA ORIENTATIVA · DATI OMI",
+        "eyebrow": "VALORE INDICATIVO · DATI OMI",
         "title": "Quanto vale\nla tua casa?",
         "subtitle": "Lombardia · 12 province · gratuito",
         "footer": "Calcolatore valore immobiliare",
