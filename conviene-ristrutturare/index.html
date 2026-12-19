@@ -616,7 +616,7 @@ button.btn-submit {
 <link rel="stylesheet" href="/assets/vct-conversion.css?v=20261208b">
 <script src="/assets/vct-consent.js?v=20261103a" defer></script>
 <script src="/assets/vct-track.js?v=20261119a" defer></script>
-<script src="/assets/vct-conversion.js?v=20261208a" defer></script>
+<script src="/assets/vct-conversion.js?v=20261219" defer></script>
 <script src="/assets/vct-ab.js?v=20261103a" defer></script>
 <style id="vct-mega-css">@media(min-width:901px){.vct-nav-drop-panel.vct-mega{width:min(780px,94vw);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 14px;padding:18px 18px 14px}.vct-mega-col{display:flex;flex-direction:column}.vct-mega-h{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8a6714;font-weight:800;padding:4px 12px 8px}.vct-mega .vct-mega-all{grid-column:1/-1;margin-top:8px;border-top:1px solid rgba(12,35,52,.1)!important;border-radius:0;padding-top:12px;color:#1f7f73;font-weight:800}.vct-mega .vct-mega-col a{padding:8px 12px}}@media(max-width:900px){.vct-mega-h{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8a6714;font-weight:800;padding:12px 12px 4px}}</style>
 <style id="vct-gold-a11y">.vct-header .pay,.vct-header .vct-brand sup,.vct-footer .pay,.vct-footer .vct-brand sup,.vct-footer .vct-foot-h,.vct-eyebrow,.vct-nav-drop-label,.vct-mega-h{color:#7a5c10!important}.vct-convert-strip .vct-eyebrow,.vh2 .vct-eyebrow{color:#e3c27a!important}</style>
@@ -941,7 +941,7 @@ button.btn-submit {
   <p class="vct-lead-eye">Gratuito · Senza impegno</p>
   <h2>Vuoi capire se conviene davvero?</h2>
   <p class="sub">Dopo il calcolatore, se ti serve un confronto sui numeri, ricevi subito il riepilogo via email. Nessun obbligo.</p>
-  <form action="https://hook.eu1.make.com/ugxojxxkwccr991dovcwj9mdl4iy31i0" method="POST">
+  <form action="/api/lead" method="POST">
     <input type="text" name="hp" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <input type="hidden" name="_subject" value="Ristruttura – nuova richiesta">
     <input type="hidden" name="_next" value="https://valorecasatua.it/grazie/">
@@ -1238,7 +1238,7 @@ document.getElementById('waBtn').addEventListener('click',()=>{
     var statoSel=document.getElementById('stato').selectedOptions[0];
     var provN = last ? (provData[last.prov]?provData[last.prov][0]:last.prov) : (document.getElementById('provincia').selectedOptions[0]?document.getElementById('provincia').selectedOptions[0].text:'');
     var dett = last ? ('Mq '+last.mq+' \u00b7 Stato '+(statoSel?statoSel.text:'-')+' \u00b7 Interventi: '+last.keys.join(', ')+' \u00b7 Valore attuale '+euro(last.valoreAttuale)+' \u00b7 Vantaggio '+euro(last.vantaggio)) : 'Calcolo non eseguito';
-    try{fetch('https://hook.eu1.make.com/ugxojxxkwccr991dovcwj9mdl4iy31i0',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pagina:'Conviene ristrutturare - WhatsApp (/conviene-ristrutturare)',situazione:'Ristrutturare prima di vendere',nome:nome||'',whatsapp:tel,indirizzo:(document.getElementById('comune').value||provN||''),messaggio:dett,privacy:'whatsapp',guida_path:'/conviene-ristrutturare/'})}).catch(function(){});}catch(e){}
+    try{fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pagina:'Conviene ristrutturare - WhatsApp (/conviene-ristrutturare)',situazione:'Ristrutturare prima di vendere',nome:nome||'',whatsapp:tel,indirizzo:(document.getElementById('comune').value||provN||''),messaggio:dett,privacy:'whatsapp',guida_path:'/conviene-ristrutturare/'})}).catch(function(){});}catch(e){}
   }
   window.open("https://wa.me/"+WA_NUMBER+"?text="+msg,'_blank');
 });

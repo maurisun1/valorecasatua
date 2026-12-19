@@ -112,8 +112,9 @@
   }
 
 
-  // Invio moduli al flusso automatico (Make): salva il contatto, avvisa Mauri e manda subito il riepilogo via email
-  var VCT_HOOK = "https://hook.eu1.make.com/ugxojxxkwccr991dovcwj9mdl4iy31i0";
+  // Invio moduli alla "portineria" del sito (/api/lead), che controlla e inoltra al flusso automatico Make
+  var VCT_HOOK = "/api/lead";
+  var VCT_T0 = Date.now();
   window.VCT_HOOK = VCT_HOOK;
 
   function val(data, k) { var v = data.get(k); return v == null ? "" : String(v).trim(); }
@@ -140,6 +141,7 @@
     };
     var hp = val(data, "hp");
     if (hp) out.hp = hp;
+    out._t = String(Date.now() - VCT_T0);
     return out;
   }
 
@@ -149,7 +151,7 @@
   };
 
   function ajaxForms() {
-    document.querySelectorAll('form[action*="hook.eu1.make.com"]').forEach(function (form) {
+    document.querySelectorAll('form[action="/api/lead"]').forEach(function (form) {
       form.addEventListener("submit", function (e) {
         if (!window.fetch || !window.FormData) return;
         e.preventDefault();

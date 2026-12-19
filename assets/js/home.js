@@ -662,7 +662,7 @@ async function inviaLead(payload, fullAddress, valuation){
     messaggio:dettagli, privacy:'sì', guida_path:'/guide/'
   };
   if(ok && body.valore_stimato) out.fascia=body.valore_stimato;
-  const r=await fetch('https://hook.eu1.make.com/ugxojxxkwccr991dovcwj9mdl4iy31i0',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(out)});
+  const r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(out)});
   if(!r.ok) throw new Error('http '+r.status);
   return r;
 }
