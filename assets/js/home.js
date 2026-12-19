@@ -926,10 +926,10 @@ function loadLeafletAssets(){
     if(typeof L !== 'undefined'){ resolve(); return; }
     var css=document.createElement('link');
     css.rel='stylesheet';
-    css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+    css.href='/assets/vendor/leaflet-1.9.4/leaflet.css';
     document.head.appendChild(css);
     var s=document.createElement('script');
-    s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    s.src='/assets/vendor/leaflet-1.9.4/leaflet.js';
     s.onload=function(){ resolve(); };
     s.onerror=reject;
     document.head.appendChild(s);
@@ -943,7 +943,7 @@ function vctAddBasemap(m){
   fetch('/api/maps-config').then(function(r){return r.ok?r.json():{};}).then(function(j){
     if(!j||!j.key) throw new Error('no-key');
     var gm=(window.google&&google.maps)?Promise.resolve():new Promise(function(res,rej){window.__vctGmReady=res;load('https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(j.key)+'&v=weekly&callback=__vctGmReady').catch(rej);setTimeout(function(){rej(new Error('gm-timeout'));},8000);});
-    return gm.then(function(){return (L.gridLayer&&L.gridLayer.googleMutant)?null:load('https://unpkg.com/leaflet.gridlayer.googlemutant@0.14.1/dist/Leaflet.GoogleMutant.js');}).then(function(){
+    return gm.then(function(){return (L.gridLayer&&L.gridLayer.googleMutant)?null:load('/assets/vendor/googlemutant-0.14.1/Leaflet.GoogleMutant.js');}).then(function(){
       L.gridLayer.googleMutant({type:'roadmap',maxZoom:19,styles:STYLE}).addTo(m);
     });
   }).catch(function(e){ if(!e||e.message!=='no-key') console.warn('Google basemap non disponibile, uso OpenStreetMap',e); OSM(); });
