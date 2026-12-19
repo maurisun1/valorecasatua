@@ -2,8 +2,6 @@
 // Regola: non mostrare valori numerici se indirizzo, coordinate o zona OMI non sono affidabili.
 // Dati territoriali: Agenzia Entrate - OMI, semestre 2026/1.
 
-const fs = require('fs');
-const path = require('path');
 
 let CORS_ORIGIN = 'https://valorecasatua.it';
 
@@ -127,24 +125,11 @@ function getCity(result) {
 let cachedOmi = null;
 function loadOmiData() {
   if (cachedOmi) return cachedOmi;
-
-  const candidates = [
-    path.join(process.cwd(), 'data', 'omi', 'lombardia-2026-1.json'),
-    path.join(__dirname, '..', '..', 'data', 'omi', 'lombardia-2026-1.json'),
-    path.join(__dirname, 'data', 'omi', 'lombardia-2026-1.json')
-  ];
-
-  for (const file of candidates) {
-    if (fs.existsSync(file)) {
-      cachedOmi = JSON.parse(fs.readFileSync(file, 'utf8'));
-      return cachedOmi;
-    }
-  }
-
   try {
     cachedOmi = require('../../data/omi/lombardia-2026-1.json');
     return cachedOmi;
   } catch (e) {
+    console.error('OMI data load failed:', e.message);
     throw new Error('LOCAL_OMI_LOMBARDIA_FILE_NOT_FOUND');
   }
 }

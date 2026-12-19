@@ -1,8 +1,6 @@
 // ════════════════════════════════════════════
 //  ValoreCasaTua.it — Google Places Autocomplete (Places API New)
 // ════════════════════════════════════════════
-const https = require('https');
-
 // ── Sicurezza: solo chiamate dal sito ValoreCasaTua (dic 2026) ──
 const ALLOWED_ORIGINS = [
   'https://valorecasatua.it',
@@ -30,24 +28,14 @@ function corsOrigin(event) {
 }
 
 
-function httpsPostJson(hostname, path, extraHeaders, bodyObj) {
-  return new Promise((resolve, reject) => {
-    const body = JSON.stringify(bodyObj);
-    const req = https.request({
-      hostname, path, method: 'POST',
-      headers: Object.assign({
-        'Content-Type': 'application/json',
-        'Content-Length': Buffer.byteLength(body)
-      }, extraHeaders)
-    }, (res) => {
-      let data = '';
-      res.on('data', c => data += c);
-      res.on('end', () => { try { resolve({ status: res.statusCode, json: JSON.parse(data || '{}') }); } catch (e) { reject(e); } });
-    });
-    req.on('error', reject);
-    req.write(body);
-    req.end();
+async function httpsPostJson(hostname, path, extraHeaders, bodyObj) {
+  const res = await fetch('https://' + hostname + path, {
+    method: 'POST',
+    headers: Object.assign({ 'Content-Type': 'application/json' }, extraHeaders),
+    body: JSON.stringify(bodyObj)
   });
+  const text = await res.text();
+  return { status: res.status, json: JSON.parse(text || '{}') };
 }
 
 exports.handler = async (event) => {
