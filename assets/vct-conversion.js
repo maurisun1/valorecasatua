@@ -187,6 +187,48 @@
     });
   }
 
+
+  // Guide: riquadro WhatsApp con logo e payoff + pulsante fisso (dic 2026)
+  function guideWhatsApp() {
+    var prose = document.querySelector(".guide-prose");
+    if (!prose) return;
+    var h1 = document.querySelector("h1");
+    var titolo = h1 ? h1.textContent.replace(/\s+/g, " ").trim().slice(0, 90) : document.title.split("|")[0].trim();
+    var href = "https://wa.me/393516292353?text=" + encodeURIComponent("Ciao Maurizio, ho letto la guida su \u201c" + titolo + "\u201d su ValoreCasaTua e vorrei un consiglio.");
+    var icon = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>';
+
+    var firstH2 = prose.querySelector("h2");
+    if (firstH2 && !document.querySelector(".vct-wa-box")) {
+      var box = document.createElement("aside");
+      box.className = "vct-wa-box";
+      box.setAttribute("aria-label", "Contatto WhatsApp");
+      box.style.cssText = "margin:0 0 28px;padding:22px 22px 20px;background:#fff;border:1px solid rgba(26,122,111,.28);border-radius:18px;box-shadow:0 10px 28px rgba(12,35,52,.08)";
+      box.innerHTML =
+        '<div style="display:flex;align-items:center;gap:12px;margin:0 0 14px">' +
+          '<img src="/assets/brand/logo-mark.svg?v=20261216" width="44" height="44" alt="Logo ValoreCasaTua" style="width:44px;height:44px;flex:none;display:block">' +
+          '<span style="display:block;line-height:1">' +
+            '<span style="display:block;font-family:Georgia,\'Times New Roman\',serif;font-size:20px;font-weight:600;letter-spacing:-.02em;color:#0c2334">Valore<b style="color:#1a7a6f;font-weight:600">Casa</b><i style="color:#2f9488;font-weight:500">Tua</i>.it<sup style="font-size:.5em;color:#7a5c10;font-weight:700">\u2122</sup></span>' +
+            '<span style="display:block;margin-top:5px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#7a5c10">Pi\u00f9 informazioni \u00b7 Pi\u00f9 consapevolezza \u00b7 Pi\u00f9 valore</span>' +
+          '</span>' +
+        '</div>' +
+        '<p style="margin:0 0 14px;font-size:16px;line-height:1.55;color:#1a2e3b">Hai un dubbio sulla tua situazione? Scrivi a Maurizio su WhatsApp: rispondo personalmente.</p>' +
+        '<a href="' + href + '" target="_blank" rel="noopener" class="vct-wa-btn" style="display:inline-flex;align-items:center;gap:10px;background:#25D366!important;color:#fff!important;text-decoration:none;font-weight:800;font-size:16px;padding:13px 22px;border-radius:999px;box-shadow:0 8px 20px rgba(37,211,102,.28)">' + icon + ' Scrivi a Maurizio su WhatsApp</a>';
+      firstH2.parentNode.insertBefore(box, firstH2);
+    }
+
+    if (!document.querySelector(".wa-float, .vct-wa-float")) {
+      var f = document.createElement("a");
+      f.className = "vct-wa-float";
+      f.href = href;
+      f.target = "_blank";
+      f.rel = "noopener";
+      f.setAttribute("aria-label", "Scrivi a Maurizio su WhatsApp");
+      f.innerHTML = icon;
+      f.style.cssText = "position:fixed!important;bottom:20px;right:20px;z-index:90;width:56px;height:56px;border-radius:50%;background:#25D366!important;color:#fff!important;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;box-shadow:0 12px 30px rgba(37,211,102,.35);opacity:1!important;pointer-events:auto!important";
+      document.body.appendChild(f);
+    }
+  }
+
   function ready(fn) {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
     else fn();
@@ -194,6 +236,7 @@
 
   ready(function () {
     enhanceNavCta();
+    guideWhatsApp();
     enhanceWhatsApp();
     trackClicks();
     trackForms();
