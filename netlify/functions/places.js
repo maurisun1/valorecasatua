@@ -3,6 +3,33 @@
 // ════════════════════════════════════════════
 const https = require('https');
 
+// ── Sicurezza: solo chiamate dal sito ValoreCasaTua (dic 2026) ──
+const ALLOWED_ORIGINS = [
+  'https://valorecasatua.it',
+  'https://www.valorecasatua.it',
+  'https://subtle-capybara-40efee.netlify.app'
+];
+function isAllowedOrigin(o) {
+  return ALLOWED_ORIGINS.includes(o) || /^https:\/\/[a-z0-9-]+--subtle-capybara-40efee\.netlify\.app$/.test(o);
+}
+function requestOrigin(event) {
+  const h = event.headers || {};
+  return h.origin || h.Origin || '';
+}
+// true se la richiesta arriva chiaramente da un altro sito
+function isForeignRequest(event) {
+  const h = event.headers || {};
+  const origin = requestOrigin(event);
+  if (origin) return !isAllowedOrigin(origin);
+  const site = h['sec-fetch-site'] || h['Sec-Fetch-Site'] || '';
+  return site === 'cross-site';
+}
+function corsOrigin(event) {
+  const o = requestOrigin(event);
+  return isAllowedOrigin(o) ? o : 'https://valorecasatua.it';
+}
+
+
 function httpsPostJson(hostname, path, extraHeaders, bodyObj) {
   return new Promise((resolve, reject) => {
     const body = JSON.stringify(bodyObj);
@@ -24,17 +51,19 @@ function httpsPostJson(hostname, path, extraHeaders, bodyObj) {
 }
 
 exports.handler = async (event) => {
-  const headers = { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'X-Robots-Tag': 'noindex, nofollow' };
+  const headers = { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': corsOrigin(event), 'Vary': 'Origin', 'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'no-store' };
+  if (isForeignRequest(event)) return { statusCode: 403, headers, body: JSON.stringify({ predictions: [], error: 'FORBIDDEN' }) };
   if (event.httpMethod === 'OPTIONS') return { statusCode: 204, headers };
 
   const q = event.queryStringParameters || {};
-  const input = q.input || '';
+  const input = String(q.input || '').trim();
   const rawTypes = q.types || 'address';
-  if (!input || input.length < 2) {
+  if (!input || input.length < 2 || input.length > 100) {
     return { statusCode: 200, headers, body: JSON.stringify({ predictions: [] }) };
   }
 
   const key = process.env.GOOGLE_MAPS_API_KEY;
+  if (!key) { console.error('MISSING_API_KEY'); return { statusCode: 500, headers, body: JSON.stringify({ predictions: [], error: 'SERVICE_UNAVAILABLE' }) }; }
   const reqBody = { input, includedRegionCodes: ['it'], languageCode: 'it' };
   if (rawTypes === '(cities)') {
     reqBody.includedPrimaryTypes = ['locality', 'administrative_area_level_3'];
@@ -63,11 +92,11 @@ exports.handler = async (event) => {
     const out = { predictions };
     if (!predictions.length && (json.error || status >= 400)) {
       out.status = (json.error && json.error.status) || ('HTTP_' + status);
-      out.error_message = (json.error && json.error.message) || '';
-      console.error('Places API (New) error:', out.status, '|', out.error_message);
+      console.error('Places API (New) error:', out.status, '|', (json.error && json.error.message) || '');
     }
     return { statusCode: 200, headers, body: JSON.stringify(out) };
   } catch (err) {
-    return { statusCode: 500, headers, body: JSON.stringify({ predictions: [], error: err.message }) };
+    console.error('Places fetch failed:', err.message);
+    return { statusCode: 500, headers, body: JSON.stringify({ predictions: [], error: 'SERVICE_UNAVAILABLE' }) };
   }
 };

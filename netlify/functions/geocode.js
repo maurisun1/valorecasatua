@@ -1,13 +1,42 @@
 // Robust Google Geocoding endpoint for ValoreCasaTua
 // Requires Netlify environment variable: GOOGLE_MAPS_API_KEY
 
+let CORS_ORIGIN = 'https://valorecasatua.it';
+
+// ── Sicurezza: solo chiamate dal sito ValoreCasaTua (dic 2026) ──
+const ALLOWED_ORIGINS = [
+  'https://valorecasatua.it',
+  'https://www.valorecasatua.it',
+  'https://subtle-capybara-40efee.netlify.app'
+];
+function isAllowedOrigin(o) {
+  return ALLOWED_ORIGINS.includes(o) || /^https:\/\/[a-z0-9-]+--subtle-capybara-40efee\.netlify\.app$/.test(o);
+}
+function requestOrigin(event) {
+  const h = event.headers || {};
+  return h.origin || h.Origin || '';
+}
+// true se la richiesta arriva chiaramente da un altro sito
+function isForeignRequest(event) {
+  const h = event.headers || {};
+  const origin = requestOrigin(event);
+  if (origin) return !isAllowedOrigin(origin);
+  const site = h['sec-fetch-site'] || h['Sec-Fetch-Site'] || '';
+  return site === 'cross-site';
+}
+function corsOrigin(event) {
+  const o = requestOrigin(event);
+  return isAllowedOrigin(o) ? o : 'https://valorecasatua.it';
+}
+
 const json = (statusCode, body) => ({
   statusCode,
   headers: {
     'Content-Type': 'application/json; charset=utf-8',
     'X-Robots-Tag': 'noindex, nofollow',
     'Cache-Control': 'no-store',
-    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Origin': CORS_ORIGIN,
+    'Vary': 'Origin',
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type'
   },
@@ -54,6 +83,8 @@ function assessQuality(result, requestedAddress = '') {
 }
 
 exports.handler = async function(event) {
+  CORS_ORIGIN = corsOrigin(event);
+  if (isForeignRequest(event)) return json(403, { found: false, error: 'FORBIDDEN' });
   if (event.httpMethod === 'OPTIONS') {
     return json(200, { found: false, ok: true });
   }
@@ -62,7 +93,7 @@ exports.handler = async function(event) {
   }
 
   const key = process.env.GOOGLE_MAPS_API_KEY;
-  if (!key) return json(500, { found: false, error: 'MISSING_API_KEY' });
+  if (!key) { console.error('MISSING_API_KEY'); return json(500, { found: false, error: 'SERVICE_UNAVAILABLE' }); }
 
   let address = '';
   try {
@@ -76,6 +107,7 @@ exports.handler = async function(event) {
 
   address = String(address || '').trim();
   if (!address || address.length < 5) return json(400, { found: false, error: 'ADDRESS_REQUIRED' });
+  if (address.length > 200) return json(400, { found: false, error: 'ADDRESS_TOO_LONG' });
 
   const url = new URL('https://maps.googleapis.com/maps/api/geocode/json');
   url.searchParams.set('address', address);
@@ -89,7 +121,8 @@ exports.handler = async function(event) {
     const data = await resp.json();
 
     if (data.status !== 'OK' || !data.results?.length) {
-      return json(200, { found: false, status: data.status, error: data.error_message || data.status });
+      if (data.error_message) console.error('Geocoding error:', data.status, data.error_message);
+      return json(200, { found: false, status: data.status, error: data.status });
     }
 
     const r = data.results[0];
@@ -116,6 +149,7 @@ exports.handler = async function(event) {
       quality
     });
   } catch (err) {
-    return json(502, { found: false, error: 'GEOCODE_FETCH_FAILED', detail: err.message });
+    console.error('Geocode fetch failed:', err.message);
+    return json(502, { found: false, error: 'GEOCODE_FETCH_FAILED' });
   }
 };

@@ -5,13 +5,42 @@
 const fs = require('fs');
 const path = require('path');
 
+let CORS_ORIGIN = 'https://valorecasatua.it';
+
+// ── Sicurezza: solo chiamate dal sito ValoreCasaTua (dic 2026) ──
+const ALLOWED_ORIGINS = [
+  'https://valorecasatua.it',
+  'https://www.valorecasatua.it',
+  'https://subtle-capybara-40efee.netlify.app'
+];
+function isAllowedOrigin(o) {
+  return ALLOWED_ORIGINS.includes(o) || /^https:\/\/[a-z0-9-]+--subtle-capybara-40efee\.netlify\.app$/.test(o);
+}
+function requestOrigin(event) {
+  const h = event.headers || {};
+  return h.origin || h.Origin || '';
+}
+// true se la richiesta arriva chiaramente da un altro sito
+function isForeignRequest(event) {
+  const h = event.headers || {};
+  const origin = requestOrigin(event);
+  if (origin) return !isAllowedOrigin(origin);
+  const site = h['sec-fetch-site'] || h['Sec-Fetch-Site'] || '';
+  return site === 'cross-site';
+}
+function corsOrigin(event) {
+  const o = requestOrigin(event);
+  return isAllowedOrigin(o) ? o : 'https://valorecasatua.it';
+}
+
 const json = (statusCode, body) => ({
   statusCode,
   headers: {
     'Content-Type': 'application/json; charset=utf-8',
     'X-Robots-Tag': 'noindex, nofollow',
     'Cache-Control': 'no-store',
-    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Origin': CORS_ORIGIN,
+    'Vary': 'Origin',
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type'
   },
@@ -26,7 +55,7 @@ function n(v, fallback = 0) {
   return Number.isFinite(x) ? x : fallback;
 }
 
-function clean(v) { return String(v ?? '').trim(); }
+function clean(v, max = 200) { return String(v ?? '').trim().slice(0, max); }
 function norm(v) { return clean(v).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
 
 function addressFromBody(b) {
@@ -245,6 +274,8 @@ function localMarketCalibration(feature) {
 function round1000(v) { return Math.round(v / 1000) * 1000; }
 
 exports.handler = async function(event) {
+  CORS_ORIGIN = corsOrigin(event);
+  if (isForeignRequest(event)) return json(403, { ok: false, code: 'FORBIDDEN' });
   if (event.httpMethod === 'OPTIONS') {
     return json(200, { ok: true });
   }
@@ -262,6 +293,9 @@ exports.handler = async function(event) {
   } catch (_) {}
 
   const mq = Math.round(n(body.mq, 0));
+  if (mq > 10000) {
+    return json(200, { ok: false, code: 'SURFACE_REQUIRED', message: 'Inserisci una superficie valida per calcolare la fascia di valore.' });
+  }
   const citta = clean(body.citta);
   const address = addressFromBody(body);
 
@@ -320,8 +354,7 @@ exports.handler = async function(event) {
       return json(200, {
         ok: false,
         code: 'GEOCODING_UNAVAILABLE',
-        message: 'Non siamo riusciti a verificare l’indirizzo. Riprova tra poco.',
-        debug: { error: e.message }
+        message: 'Non siamo riusciti a verificare l’indirizzo. Riprova tra poco.'
       });
     }
 
@@ -356,8 +389,7 @@ exports.handler = async function(event) {
     return json(200, {
       ok: false,
       code: 'OMI_DATA_UNAVAILABLE',
-      message: 'Indirizzo riconosciuto, ma i dati territoriali locali non sono disponibili. Meglio non mostrare una valutazione incompleta.',
-      detail: e.message
+      message: 'Indirizzo riconosciuto, ma i dati territoriali locali non sono disponibili. Meglio non mostrare una valutazione incompleta.'
     });
   }
 
